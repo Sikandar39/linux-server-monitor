@@ -102,7 +102,7 @@ Reported CPU, memory, and disk values are snapshots and will vary over time.
 
 ## Screenshots
 
-A terminal screenshot is still to be added after final verification.
+![Linux server health check terminal output](screenshots/health-check.png)
 
 ## Learning Outcomes
 
