@@ -2,6 +2,8 @@
 
 A Bash-based tool that collects a practical health snapshot from an Ubuntu system. It reports CPU, memory, disk, uptime, and process information, checks configurable warning thresholds, and saves timestamped reports and a log.
 
+Repository: https://github.com/Sikandar39/linux-server-monitor
+
 ## Problem Statement
 
 Checking system health by hand means running several commands and gathering their results. This project puts those checks in one repeatable script and can run it on a Cron schedule.
@@ -20,9 +22,9 @@ Checking system health by hand means running several commands and gathering thei
 
 - Ubuntu Linux
 - Bash
-- Standard Linux tools: `awk`, `df`, `free`, `ps`, `tee`, and related utilities
+- Standard Linux tools: awk, df, free, ps, tee, and related utilities
 - Cron
-- Git
+- Git and GitHub
 
 ## Project Structure
 
@@ -38,11 +40,11 @@ Checking system health by hand means running several commands and gathering thei
     ├── .gitignore
     └── README.md
 
-Generated report and log files are excluded from Git. The `.gitkeep` files preserve the empty output folders in the repository.
+Generated report and log files are excluded from Git. The .gitkeep files preserve the empty output folders in the repository.
 
 ## Configuration
 
-Edit `config/monitor.conf` to change the warning levels:
+Edit config/monitor.conf to change the warning levels:
 
     DISK_WARNING_PERCENT=80
     MEMORY_WARNING_PERCENT=85
@@ -51,16 +53,17 @@ Each value must be a whole number from 1 to 100. Memory pressure is estimated fr
 
 ## Installation and Execution
 
-On an Ubuntu system with Bash and standard system utilities, move into the project folder and run:
+Clone the repository and move into its folder:
 
+    git clone https://github.com/Sikandar39/linux-server-monitor.git
     cd linux-server-monitor
     chmod 750 scripts/health_check.sh
     ./scripts/health_check.sh
 
 The script prints a health snapshot and saves output to:
 
-- `reports/health_YYYYMMDD_HHMM.txt` — one report file per minute; a repeat run in the same minute overwrites that file.
-- `logs/health.log` — appended output from each run.
+- reports/health_YYYYMMDD_HHMM.txt — one report file per minute; a repeat run in the same minute overwrites that file.
+- logs/health.log — appended output from each run.
 
 ## Cron Scheduling
 
@@ -77,10 +80,10 @@ The script saves its own output to the report and log files, so the Cron command
 ## Features
 
 - Hostname, kernel version, uptime, and load averages
-- Overall CPU utilization from `/proc/stat`
+- Overall CPU utilization from /proc/stat
 - Memory summary and configurable warning
 - Root disk summary and configurable warning
-- Filesystem checks for `/` and `/boot/efi` when present
+- Filesystem checks for / and /boot/efi when present
 - Top five CPU-using processes
 - Timestamped reports and an append-only log
 
@@ -88,18 +91,18 @@ The script saves its own output to the report and log files, so the Cron command
 
 Manually checked on Ubuntu 26.04.1 LTS with GNU Bash 5.3.9:
 
-- `bash -n scripts/health_check.sh` — passed.
-- Direct script execution — passed with exit code `0`.
-- CPU sampling, memory and disk reporting — passed.
-- Report and log creation — passed.
-- Git ignore rules for generated files — verified.
-- Cron entry for a 15-minute interval — installed; a Cron-triggered run is awaiting verification.
+- Bash syntax check passed.
+- Direct script execution passed with exit code 0.
+- CPU sampling, memory, and disk reporting passed.
+- Report and log creation passed.
+- Git ignore rules for generated files were verified.
+- The 15-minute Cron schedule ran at 20:15 and 20:30 on 2026-12-21, confirmed in the Cron journal with matching report files.
 
 Reported CPU, memory, and disk values are snapshots and will vary over time.
 
 ## Screenshots
 
-A terminal screenshot will be added after the scheduled Cron run is verified.
+A terminal screenshot is still to be added after final verification.
 
 ## Learning Outcomes
 
